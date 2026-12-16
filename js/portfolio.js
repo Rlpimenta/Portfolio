@@ -1,70 +1,53 @@
 function configurarCarrossel() {
     const faixa = document.querySelector(".projetos-grid");
-    const botaoAnterior = document.querySelector(".projeto-anterior");
-    const botaoProximo = document.querySelector(".projeto-proximo");
+    const anterior = document.querySelector(".projeto-anterior");
+    const proximo = document.querySelector(".projeto-proximo");
+    const pausa = document.querySelector(".carousel-pause");
     const carrossel = faixa?.closest(".projetos-carrossel");
-    if (!faixa || !botaoAnterior || !botaoProximo || !carrossel) return;
+    if (!faixa || !anterior || !proximo || !pausa || !carrossel) return;
 
     carrossel.classList.add("carrossel-ativo");
-    const originais = [...faixa.querySelectorAll(".projeto-card")];
-    if (originais.length < 2) return;
-
-    const clone = document.createDocumentFragment();
-    originais.forEach((cartao) => {
-        const copia = cartao.cloneNode(true);
-        copia.setAttribute("aria-hidden", "true");
-        copia.querySelectorAll("a, button, input, [tabindex]").forEach((item) => item.setAttribute("tabindex", "-1"));
-        clone.appendChild(copia);
-    });
-    faixa.appendChild(clone);
-
+    const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
     let pausado = false;
-    let direcao = 1;
-    let ultimoTempo = 0;
-    const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    function larguraOriginal() {
-        const primeiroClone = faixa.children[originais.length];
-        return primeiroClone ? primeiroClone.offsetLeft - faixa.children[0].offsetLeft : 0;
-    }
+    let ponteiro = false;
+    let interacaoAte = 0;
 
     function atualizarBotoes() {
-        const limite = larguraOriginal();
-        botaoAnterior.hidden = limite <= faixa.clientWidth;
-        botaoProximo.hidden = limite <= faixa.clientWidth;
+        const limite = Math.max(0, faixa.scrollWidth - faixa.clientWidth);
+        anterior.hidden = proximo.hidden = limite <= 2;
+        anterior.disabled = faixa.scrollLeft <= 2;
+        proximo.disabled = faixa.scrollLeft >= limite - 2;
+        pausa.hidden = limite <= 2 || reduzirMovimento.matches;
+        pausa.textContent = pausado ? "Retomar carrossel" : "Pausar carrossel";
+        pausa.setAttribute("aria-pressed", String(pausado));
     }
 
-    function animar(tempo) {
-        if (!ultimoTempo) ultimoTempo = tempo;
-        const delta = Math.min(tempo - ultimoTempo, 40);
-        ultimoTempo = tempo;
-        const limite = larguraOriginal();
-        if (!pausado && !document.hidden && !movimentoReduzido.matches && limite > 0) {
-            faixa.scrollLeft += delta * 0.045 * direcao;
-            if (faixa.scrollLeft >= limite) faixa.scrollLeft -= limite;
-            if (faixa.scrollLeft < 0) faixa.scrollLeft += limite;
-        }
-        atualizarBotoes();
-        window.requestAnimationFrame(animar);
+    function deslocar(direcao) {
+        const cartao = faixa.querySelector(".projeto-card");
+        const passo = (cartao?.getBoundingClientRect().width || faixa.clientWidth) + 16;
+        faixa.scrollBy({ left: direcao * passo, behavior: reduzirMovimento.matches ? "auto" : "smooth" });
+        interacaoAte = Date.now() + 5000;
     }
 
-    carrossel.addEventListener("pointerenter", () => { pausado = true; });
-    carrossel.addEventListener("pointerleave", () => { pausado = false; });
-    carrossel.addEventListener("pointerdown", () => { pausado = true; });
-    carrossel.addEventListener("pointerup", () => {
-        window.setTimeout(() => { if (!carrossel.matches(":hover")) pausado = false; }, 900);
-    });
-    carrossel.addEventListener("focusin", () => { pausado = true; });
-    carrossel.addEventListener("focusout", (evento) => {
-        if (!carrossel.contains(evento.relatedTarget)) pausado = false;
-    });
-    botaoAnterior.addEventListener("click", () => faixa.scrollBy({ left: -faixa.clientWidth * 0.8, behavior: "smooth" }));
-    botaoProximo.addEventListener("click", () => faixa.scrollBy({ left: faixa.clientWidth * 0.8, behavior: "smooth" }));
+    anterior.addEventListener("click", () => deslocar(-1));
+    proximo.addEventListener("click", () => deslocar(1));
+    pausa.addEventListener("click", () => { pausado = !pausado; atualizarBotoes(); });
+    carrossel.addEventListener("pointerenter", () => { ponteiro = true; });
+    carrossel.addEventListener("pointerleave", () => { ponteiro = false; });
+    faixa.addEventListener("pointerdown", () => { interacaoAte = Date.now() + 6000; });
     faixa.addEventListener("scroll", atualizarBotoes, { passive: true });
     window.addEventListener("resize", atualizarBotoes);
-    movimentoReduzido.addEventListener?.("change", atualizarBotoes);
+    reduzirMovimento.addEventListener?.("change", atualizarBotoes);
+
+    window.setInterval(() => {
+        if (pausado || ponteiro || document.hidden || reduzirMovimento.matches ||
+            carrossel.contains(document.activeElement) || Date.now() < interacaoAte) return;
+        const limite = faixa.scrollWidth - faixa.clientWidth;
+        if (limite <= 2) return;
+        if (faixa.scrollLeft >= limite - 2) faixa.scrollTo({ left: 0, behavior: "smooth" });
+        else deslocar(1);
+    }, 4500);
     atualizarBotoes();
-    window.requestAnimationFrame(animar);
 }
 
 function configurarTransicoes() {
@@ -112,3 +95,4 @@ function configurarExperiencias() {
 }
 
 configurarExperiencias();
+

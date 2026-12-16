@@ -4,25 +4,82 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#10131b">
-    <title>TechNovaDB | Em construção</title>
+    <meta name="description" content="TechNovaDB — projeto de modelação de bases de dados relacionais e operações de stock, desenvolvido em SQL Server.">
+    <title>TechNovaDB | Projeto em desenvolvimento</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/technovadb.css">
+    <script src="js/technovadb.js" defer></script>
 </head>
 <body>
-    <main class="pagina">
-        <nav class="acoes-retorno" aria-label="Voltar ao portfólio"><a class="voltar" href="portfolio.html#projetos"><span aria-hidden="true">←</span> Voltar aos projetos</a><a class="voltar voltar-inicio" href="index.html"><span aria-hidden="true">⌂</span> Página inicial</a></nav>
-        <section class="apresentacao apresentacao-em-construcao" aria-labelledby="titulo">
+    <div id="aviso-manutencao" class="maintenance-notice" role="status" hidden>
+        <div class="maintenance-panel">
+            <span class="maintenance-icon" aria-hidden="true">🚧</span>
+            <strong>Em manutenção</strong>
+            <p>O projeto continua a evoluir. Já podes explorar o que foi desenvolvido.</p>
+        </div>
+    </div>
+
+    <header class="tech-header">
+        <nav class="acoes-retorno" aria-label="Navegação do projeto">
+            <a class="voltar" href="portfolio.html#projetos"><span aria-hidden="true">←</span> Voltar aos projetos</a>
+            <a class="voltar" href="index.html">Página inicial</a>
+        </nav>
+        <span class="maintenance-badge"><span aria-hidden="true">🚧</span> Em desenvolvimento</span>
+    </header>
+
+    <main class="pagina" id="conteudo">
+        <section class="apresentacao" aria-labelledby="titulo">
             <div class="texto">
-                <p class="etiqueta"><span></span> Projeto em desenvolvimento</p>
+                <p class="etiqueta"><span aria-hidden="true"></span> SQL Server · T-SQL</p>
                 <h1 id="titulo">TechNova<span>DB</span></h1>
-                <p class="descricao">Esta página está em construção. A apresentação detalhada do projeto será publicada quando estiver pronta.</p>
-                <div class="estado"><span class="ponto"></span> Em desenvolvimento</div>
+                <p class="descricao">Uma base de dados relacional para gerir o catálogo, o stock, as compras, as vendas e as devoluções de uma empresa.</p>
+                <p>Projeto de aprendizagem de modelação de dados, integridade referencial e organização de operações comerciais.</p>
+                <div class="acoes-retorno hero-actions">
+                    <a class="source-button" href="https://github.com/Rlpimenta/TechNovaDB">Consultar código SQL no GitHub ↗</a>
+                    <a class="voltar" href="#modelo">Explorar o modelo ↓</a>
+                </div>
+            </div>
+            <figure class="preview">
+                <img src="img/technovadb.png" alt="Maquete conceptual da interface TechNovaDB">
+                <figcaption>Maquete conceptual — não representa uma aplicação ligada à base de dados.</figcaption>
+            </figure>
+        </section>
+
+        <section class="metrics" aria-label="Estado do projeto">
+            <div><strong>19</strong><span>tabelas modeladas</span></div>
+            <div><strong>19</strong><span>scripts de criação</span></div>
+            <div><strong>1</strong><span>script de validação</span></div>
+            <div><strong>SQL Server</strong><span>base de dados relacional</span></div>
+        </section>
+
+        <section class="content-panel" id="modelo" aria-labelledby="modelo-titulo">
+            <h2 id="modelo-titulo">Modelo de dados</h2>
+            <p>As tabelas estão organizadas por área funcional e criadas por ordem de dependências.</p>
+            <div class="module-grid">
+                <article class="module"><h3>01 · Catálogo e parceiros</h3><ul><li>Categorias</li><li>Localizações</li><li>Fornecedores</li><li>Clientes</li><li>Produtos</li></ul></article>
+                <article class="module"><h3>02 · Stock e logística</h3><ul><li>Stock</li><li>Movimentos de stock</li><li>Transferências de stock</li><li>Linhas de transferência</li></ul></article>
+                <article class="module"><h3>03 · Compras e receções</h3><ul><li>Encomendas a fornecedor</li><li>Linhas de encomenda</li><li>Receções de mercadoria</li><li>Linhas de receção</li></ul></article>
+                <article class="module"><h3>04 · Vendas e devoluções</h3><ul><li>Vendas</li><li>Linhas de venda</li><li>Devoluções</li><li>Linhas de devolução</li><li>Inspeções de devolução</li><li>Pagamentos</li></ul></article>
             </div>
         </section>
+
+        <section class="content-panel" aria-labelledby="integridade">
+            <h2 id="integridade">Integridade e validação</h2>
+            <div class="module-grid two-columns">
+                <article class="module"><h3>Implementado nos scripts</h3><ul><li>Chaves primárias e estrangeiras</li><li>Restrições CHECK e UNIQUE</li><li>Valores predefinidos e tipos de dados</li><li>Índice único filtrado para códigos de barras</li><li>Validação de metadados após reconstrução</li></ul></article>
+                <article class="module pending"><h3><span aria-hidden="true">🚧</span> Próximos desenvolvimentos</h3><ul><li>Atualização transacional do saldo de stock</li><li>Validação de quantidades devolvidas e recebidas</li><li>Verificação da relação entre vendas, devoluções e pagamentos</li><li>Testes de integridade em SQL Server</li></ul></article>
+            </div>
+            <p class="project-note">O repositório contém a estrutura SQL, não um sistema de gestão em produção. A integração e os testes funcionais continuam em desenvolvimento.</p>
+            <a class="voltar" href="https://github.com/Rlpimenta/TechNovaDB/blob/main/LEIA-ME.md">Consultar documentação do projeto ↗</a>
+        </section>
     </main>
-    <a class="floating-page-link" href="portfolio.html#projetos" aria-label="Voltar aos projetos do portfólio">← <span>Projetos</span></a>
-    <footer>Roziel Lima Pimenta <span>·</span> Portfólio</footer>
+
+    <footer class="tech-footer">
+        <span>Roziel Lima Pimenta · Portfólio</span>
+        <span class="maintenance-badge"><span aria-hidden="true">🚧</span> Projeto em construção</span>
+        <a class="voltar" href="portfolio.html#projetos">← Voltar aos projetos</a>
+    </footer>
 </body>
 </html>

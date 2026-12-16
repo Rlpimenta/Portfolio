@@ -108,3 +108,17 @@ footer{background:#031117}
 .social-links .cv-download { border-color: #b59456; background: #3b2d1d; color: #fff1d6; }
 .social-links .cv-download:hover { border-color: #b59456; background: #4b3925; }
 .social-links .cv-download .cv-icon { stroke: currentColor; }
+
+
+
+/* Pré-visualização do SGRH e controlo acessível do carrossel */
+.sgrh-preview { background: #193b30; }
+.sgrh-preview img { opacity: .46; object-fit: cover; }
+.sgrh-preview-label { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 7px; color: #fff; background: linear-gradient(90deg, #102d26ad, #102d2633); text-align: center; padding: 18px; }
+.sgrh-preview-label strong { font: 700 clamp(2.4rem, 5vw, 3.2rem)/1 var(--title); letter-spacing: -.05em; }
+.sgrh-preview-label span { font-size: .85rem; font-weight: 600; }
+.carousel-status { flex-wrap: wrap; }
+.carousel-pause { font: inherit; color: var(--gold); border: 1px solid #e8bc6377; background: #05202a; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.carousel-pause[hidden] { display: none; }
+.projeto-btn:disabled { opacity: .35; cursor: default; }
+.projetos-grid:focus-visible, .carousel-pause:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }

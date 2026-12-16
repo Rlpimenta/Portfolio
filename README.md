@@ -8,7 +8,9 @@ Portefólio pessoal desenvolvido no âmbito da formação de Web Design do IEFP.
 - `portfolio.html` — currículo, formação, experiência, competências, projetos e contactos.
 - `mini-cnc.html` — apresentação do projeto final de curso.
 - `iot-programacao.html` — página de apresentação de IoT e programação.
-- `technovadb.html` — página informativa do projeto TechNovaDB, atualmente em construção.
+- `technovadb.html` — apresentação das 19 tabelas e estado do projeto TechNovaDB.
+- `doce-ribeira.html` — pré-visualização do projeto, enquanto o site completo não está publicado.
+- O cartão SGRH aponta para a apresentação publicada no repositório `sgrh_iefp`.
 
 ## Estrutura
 
@@ -29,9 +31,9 @@ Portfolio/
 
 ## Tecnologias e funcionamento
 
-O site usa HTML5, CSS3 e JavaScript, sem processo de compilação nem pacotes para instalar. Cada página tem o seu CSS. `portfolio.js` anima e controla o carrossel de projetos; `mini-cnc.js` inicializa os ícones Lucide. As restantes páginas não precisam de JavaScript próprio.
+O site usa HTML5, CSS3 e JavaScript, sem processo de compilação nem pacotes para instalar. Cada página tem o seu CSS; Mini CNC e IoT partilham a folha `css/base-projetos.css`. `portfolio.js` anima e controla o carrossel de projetos; `mini-cnc.js` inicializa os ícones Lucide. As restantes páginas não precisam de JavaScript próprio.
 
-O site adapta o conteúdo a ecrãs de computador, tablet e telemóvel. Para manter as ligações entre projetos locais, abra a pasta `Projetos` num servidor local, deixando `Portfolio`, `DoceRibeira` e `meu-plano-treino` como pastas irmãs. O Google Fonts e os ícones Lucide são carregados de serviços externos e precisam de Internet; o conteúdo principal continua disponível sem eles.
+O site adapta o conteúdo a ecrãs de computador, tablet e telemóvel. Os projetos publicados usam ligações para os respetivos sites GitHub Pages. O cartão SGRH utiliza a ilustração da apresentação publicada. Doce Ribeira tem uma pré-visualização local até à publicação do projeto completo. O Google Fonts e os ícones Lucide são carregados de serviços externos e precisam de Internet; o conteúdo principal continua disponível sem eles.
 
 ## Motivação e aprendizagem
 
